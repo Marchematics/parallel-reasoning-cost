@@ -23,6 +23,7 @@ Use a CUDA host with vLLM 0.10.2 for batch timing and math generation. Set MODEL
 ```sh
 python src/batch.py --model "$MODEL" --out results/timing
 python src/vllm_scaling_eval.py --model Qwen/Qwen3-30B-A3B-GPTQ-Int4 --data-file "$MATH" --out results/sparse --count 128 --horizons 512 1024 2048 4096
+python src/stopping.py results/sparse
 ```
 
 For dense math runs use all 500 problems and extend the powers of two to 8192 for Qwen3-1.7B or 16384 for DeepSeek-R1-Distill-Qwen-1.5B. For AIME use 30 problems and extend to 16384.

@@ -1,0 +1,180 @@
+{
+  "preregistered_utc": "2026-12-04T01:36:50.524089+00:00",
+  "target_model": "DeepSeek-R1-Distill-Qwen-32B",
+  "train_models": [
+    "DeepSeek-R1-Distill-Qwen-1.5B",
+    "DeepSeek-R1-Distill-Qwen-7B",
+    "DeepSeek-R1-Distill-Qwen-14B"
+  ],
+  "model_a_additive_ntk": {
+    "params": {
+      "E_inf": 0.0,
+      "a_T": 0.44998,
+      "alpha_T": 0.54766,
+      "a_N": 0.13364,
+      "alpha_N": 0.38034,
+      "alpha_K": 0.308
+    },
+    "r2_train": 0.96463,
+    "rmse_train": 0.02256
+  },
+  "model_b_horizon_gated_ntk": {
+    "params": {
+      "E_inf": 0.0,
+      "a_T": 0.47397,
+      "alpha_T": 0.61894,
+      "a_N": 0.18259,
+      "alpha_N": 0.37126,
+      "alpha_K": 0.31753,
+      "gate_512": 0.58984
+    },
+    "r2_train": 0.96755,
+    "rmse_train": 0.02161
+  },
+  "blind_predictions_32b_ntk": [
+    {
+      "T": 512,
+      "K": 1,
+      "metric": "pass_1",
+      "pred_err_model_a": 0.4854,
+      "pred_acc_model_a": 0.5146,
+      "pred_err_model_b": 0.4945,
+      "pred_acc_model_b": 0.5055
+    },
+    {
+      "T": 512,
+      "K": 2,
+      "metric": "maj_2",
+      "pred_err_model_a": 0.4786,
+      "pred_acc_model_a": 0.5214,
+      "pred_err_model_b": 0.4904,
+      "pred_acc_model_b": 0.5096
+    },
+    {
+      "T": 512,
+      "K": 4,
+      "metric": "maj_4",
+      "pred_err_model_a": 0.4731,
+      "pred_acc_model_a": 0.5269,
+      "pred_err_model_b": 0.4872,
+      "pred_acc_model_b": 0.5128
+    },
+    {
+      "T": 512,
+      "K": 8,
+      "metric": "maj_8",
+      "pred_err_model_a": 0.4687,
+      "pred_acc_model_a": 0.5313,
+      "pred_err_model_b": 0.4846,
+      "pred_acc_model_b": 0.5154
+    },
+    {
+      "T": 1024,
+      "K": 1,
+      "metric": "pass_1",
+      "pred_err_model_a": 0.3433,
+      "pred_acc_model_a": 0.6567,
+      "pred_err_model_b": 0.3439,
+      "pred_acc_model_b": 0.6561
+    },
+    {
+      "T": 1024,
+      "K": 2,
+      "metric": "maj_2",
+      "pred_err_model_a": 0.3365,
+      "pred_acc_model_a": 0.6635,
+      "pred_err_model_b": 0.3369,
+      "pred_acc_model_b": 0.6631
+    },
+    {
+      "T": 1024,
+      "K": 4,
+      "metric": "maj_4",
+      "pred_err_model_a": 0.331,
+      "pred_acc_model_a": 0.669,
+      "pred_err_model_b": 0.3313,
+      "pred_acc_model_b": 0.6687
+    },
+    {
+      "T": 1024,
+      "K": 8,
+      "metric": "maj_8",
+      "pred_err_model_a": 0.3265,
+      "pred_acc_model_a": 0.6735,
+      "pred_err_model_b": 0.3268,
+      "pred_acc_model_b": 0.6732
+    },
+    {
+      "T": 2048,
+      "K": 1,
+      "metric": "pass_1",
+      "pred_err_model_a": 0.2461,
+      "pred_acc_model_a": 0.7539,
+      "pred_err_model_b": 0.2436,
+      "pred_acc_model_b": 0.7564
+    },
+    {
+      "T": 2048,
+      "K": 2,
+      "metric": "maj_2",
+      "pred_err_model_a": 0.2392,
+      "pred_acc_model_a": 0.7608,
+      "pred_err_model_b": 0.2352,
+      "pred_acc_model_b": 0.7648
+    },
+    {
+      "T": 2048,
+      "K": 4,
+      "metric": "maj_4",
+      "pred_err_model_a": 0.2337,
+      "pred_acc_model_a": 0.7663,
+      "pred_err_model_b": 0.2284,
+      "pred_acc_model_b": 0.7716
+    },
+    {
+      "T": 2048,
+      "K": 8,
+      "metric": "maj_8",
+      "pred_err_model_a": 0.2293,
+      "pred_acc_model_a": 0.7707,
+      "pred_err_model_b": 0.223,
+      "pred_acc_model_b": 0.777
+    },
+    {
+      "T": 4096,
+      "K": 1,
+      "metric": "pass_1",
+      "pred_err_model_a": 0.1795,
+      "pred_acc_model_a": 0.8205,
+      "pred_err_model_b": 0.1772,
+      "pred_acc_model_b": 0.8228
+    },
+    {
+      "T": 4096,
+      "K": 2,
+      "metric": "maj_2",
+      "pred_err_model_a": 0.1727,
+      "pred_acc_model_a": 0.8273,
+      "pred_err_model_b": 0.168,
+      "pred_acc_model_b": 0.832
+    },
+    {
+      "T": 4096,
+      "K": 4,
+      "metric": "maj_4",
+      "pred_err_model_a": 0.1672,
+      "pred_acc_model_a": 0.8328,
+      "pred_err_model_b": 0.1607,
+      "pred_acc_model_b": 0.8393
+    },
+    {
+      "T": 4096,
+      "K": 8,
+      "metric": "maj_8",
+      "pred_err_model_a": 0.1628,
+      "pred_acc_model_a": 0.8372,
+      "pred_err_model_b": 0.1548,
+      "pred_acc_model_b": 0.8452
+    }
+  ]
+}
