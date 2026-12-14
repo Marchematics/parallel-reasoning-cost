@@ -118,7 +118,7 @@ def main() -> None:
         rows.append(rec)
         print(
             f"[BENCH {Path(args.model).name} TP={args.tp}] K={k:2d} | TPOT={tpot_ms:6.2f} ms | "
-            f"agg={agg_tps:7.1f} tok/s | N_eff={n_eff / 1e9:5.2f}B | step_HBM={step_hbm_gb:6.2f} GB",
+            f"agg={agg_tps:7.1f} tok/s | N_eff={n_eff / 1e9:5.2f}B | step_HBM={step_hbm_gb:6.2f} GiB",
             flush=True,
         )
 

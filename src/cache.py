@@ -280,6 +280,8 @@ def main() -> None:
 
     rows_path = args.out / "rows_causal.jsonl"
     done_idxs = set()
+    if rows_path.exists() and not args.resume:
+        raise FileExistsError(rows_path)
     if args.resume and rows_path.exists():
         for ln in rows_path.read_text(encoding="utf-8").splitlines():
             if ln.strip():

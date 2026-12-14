@@ -14,7 +14,7 @@ python src/optimal_allocator.py --vram-gb 24 --hbm-tb 60 --top-k 5
 python tests/test_optimal_allocator.py
 ```
 
-The fit uses the four dense Qwen checkpoints, then evaluates the Llama checkpoint. The planner adds optional cache policies. For sparse models, compare the reported plans at each length and sample count.
+For sparse models the report includes the number of distinct experts at which eight short attempts become more expensive than one long attempt. The fit uses the four dense Qwen checkpoints, then evaluates the Llama checkpoint. The planner adds optional cache policies. For sparse models, compare the reported plans at each length and sample count.
 
 ## Collect new measurements
 
@@ -27,13 +27,15 @@ python src/vllm_scaling_eval.py --model Qwen/Qwen3-30B-A3B-GPTQ-Int4 --data-file
 
 For dense math runs use all 500 problems and extend the powers of two to 8192 for Qwen3-1.7B or 16384 for DeepSeek-R1-Distill-Qwen-1.5B. For AIME use 30 problems and extend to 16384.
 
-Use a separate PyTorch environment with Transformers 4.57 for the dense grid, cache controls and latency. MODELS contains the DeepSeek distill checkpoints named by their model IDs without the owner.
+Use a separate PyTorch environment with Transformers 4.57 and Accelerate for the dense grid, cache controls and latency. MODELS contains the DeepSeek distill checkpoints named by their model IDs without the owner.
 
 ```sh
 for pair in 1.5B:1p5b 7B:7b 14B:14b 32B:32b Llama-8B:llama8b; do
   name=Qwen-${pair%:*}
   [ "$name" = Qwen-Llama-8B ] && name=Llama-8B
-  python src/inference_optimal_eval.py --model "$MODELS/DeepSeek-R1-Distill-$name" --data-file "$MATH" --out "results/r1_${pair#*:}" --kivi-count 0
+  batch=8
+  [ "$name" = Qwen-32B ] && batch=4
+  python src/inference_optimal_eval.py --batch-size "$batch" --model "$MODELS/DeepSeek-R1-Distill-$name" --data-file "$MATH" --out "results/r1_${pair#*:}" --kivi-count 0
 done
 python src/fit.py --input results
 python src/latency.py --models-dir "$MODELS" --data-file "$MATH" --out results/latency
