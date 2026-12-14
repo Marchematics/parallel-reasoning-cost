@@ -1,0 +1,79 @@
+[
+  {
+    "name": "32B_FullBF16_T4096_Pass1",
+    "model": "DeepSeek-R1-Distill-Qwen-32B",
+    "config": {
+      "mode": "ntk",
+      "T": 4096,
+      "k": 1
+    },
+    "n": 32,
+    "acc": 0.75,
+    "mean_wall_s": 142.34509375,
+    "median_wall_s": 117.8295,
+    "mean_total_tokens": 2353.0,
+    "peak_vram_mb": 65162.6
+  },
+  {
+    "name": "14B_T2048_Maj4",
+    "model": "DeepSeek-R1-Distill-Qwen-14B",
+    "config": {
+      "mode": "ntk",
+      "T": 2048,
+      "k": 4
+    },
+    "n": 32,
+    "acc": 0.65625,
+    "mean_wall_s": 63.47428125,
+    "median_wall_s": 68.46600000000001,
+    "mean_total_tokens": 7037.375,
+    "peak_vram_mb": 31027.5
+  },
+  {
+    "name": "7B_T2048_Maj8",
+    "model": "DeepSeek-R1-Distill-Qwen-7B",
+    "config": {
+      "mode": "ntk",
+      "T": 2048,
+      "k": 8
+    },
+    "n": 32,
+    "acc": 0.75,
+    "mean_wall_s": 36.5785625,
+    "median_wall_s": 38.05500000000001,
+    "mean_total_tokens": 13984.6875,
+    "peak_vram_mb": 16556.5
+  },
+  {
+    "name": "14B_KIVI4bit_M1024_T2048",
+    "model": "DeepSeek-R1-Distill-Qwen-14B",
+    "config": {
+      "mode": "kivi",
+      "T": 2048,
+      "slots": 1024,
+      "bits": 4
+    },
+    "n": 32,
+    "acc": 0.65625,
+    "mean_wall_s": 44.6475,
+    "median_wall_s": 47.4695,
+    "mean_total_tokens": 1543.78125,
+    "peak_vram_mb": 28688.7
+  },
+  {
+    "name": "7B_KIVI4bit_M512_T2048",
+    "model": "DeepSeek-R1-Distill-Qwen-7B",
+    "config": {
+      "mode": "kivi",
+      "T": 2048,
+      "slots": 512,
+      "bits": 4
+    },
+    "n": 32,
+    "acc": 0.65625,
+    "mean_wall_s": 26.684125,
+    "median_wall_s": 27.4145,
+    "mean_total_tokens": 1596.75,
+    "peak_vram_mb": 14843.0
+  }
+]
